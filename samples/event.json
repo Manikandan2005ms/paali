@@ -1,0 +1,5 @@
+{
+ "type": "power_cut",
+ "at": "02:00",
+ "minutes": 70
+}

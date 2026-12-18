@@ -1,0 +1,18 @@
+{
+ "fieldId": "f01",
+ "freezeAt": "06:10",
+ "minLeafC": -1.3,
+ "minutesNeeded": 106,
+ "reason": "On shift: leaf about -1.3 C, water must finish before the frost",
+ "status": "SAVABLE",
+ "valueRupees": 22500,
+ "farmerId": "k01",
+ "farmerName": "Ramesh",
+ "areaAcres": 0.5,
+ "crop": "potato",
+ "stage": "flowering",
+ "x": 50,
+ "y": 20,
+ "offsetMean": 1.8,
+ "offsetSd": 1.2
+}

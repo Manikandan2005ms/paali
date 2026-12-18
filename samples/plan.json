@@ -1,0 +1,44 @@
+{
+ "groupId": "demo",
+ "date": "2023-01-13",
+ "version": 3,
+ "headline": {
+  "atRisk": 5,
+  "beyondSaving": 1,
+  "canSleep": 9,
+  "noTime": 1,
+  "onShift": 3
+ },
+ "turns": [
+  {
+   "end": "00:46",
+   "farmerId": "k01",
+   "fieldId": "f01",
+   "minutes": 106,
+   "start": "23:00",
+   "turnId": "demo~2023-01-13~f01",
+   "state": "CALLED"
+  },
+  {
+   "end": "02:53",
+   "farmerId": "k05",
+   "fieldId": "f05",
+   "minutes": 127,
+   "start": "00:46",
+   "turnId": "demo~2023-01-13~f05",
+   "state": "PLANNED"
+  },
+  {
+   "end": "04:28",
+   "farmerId": "k09",
+   "fieldId": "f09",
+   "minutes": 95,
+   "start": "02:53",
+   "turnId": "demo~2023-01-13~f09",
+   "state": "PLANNED"
+  }
+ ],
+ "dropped": [
+  "f07"
+ ]
+}

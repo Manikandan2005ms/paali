@@ -1,0 +1,244 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Paali, on-call for frost (engine and cloud)
+
+Parameters:
+  CaptainKey:
+    Type: String
+    NoEcho: true
+    MinLength: 12
+    Description: Secret that writes must send in the x-paali-key header
+  ReplyTimeoutSeconds:
+    Type: Number
+    Default: 300
+    Description: How long a wake-up call waits for an answer (use 30 while recording the video)
+  SenderFunctionName:
+    Type: String
+    Default: ""
+    Description: Name of the Telegram sender Lambda. Leave empty until it exists.
+
+Conditions:
+  HasSender: !Not [!Equals [!Ref SenderFunctionName, ""]]
+
+Globals:
+  Function:
+    Runtime: python3.13
+    Architectures: [arm64]
+    CodeUri: ../engine/
+    MemorySize: 256
+    Timeout: 30
+    Tracing: Active
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref Table
+
+Resources:
+  Table:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: PK, AttributeType: S}
+        - {AttributeName: SK, AttributeType: S}
+      KeySchema:
+        - {AttributeName: PK, KeyType: HASH}
+        - {AttributeName: SK, KeyType: RANGE}
+      TimeToLiveSpecification: {AttributeName: ttl, Enabled: true}
+      StreamSpecification: {StreamViewType: NEW_IMAGE}
+
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: ["*"]
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [content-type, x-paali-key, idempotency-key]
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 40
+        ThrottlingRateLimit: 20
+
+  DeadLetterQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      FifoQueue: true
+      MessageRetentionPeriod: 1209600
+
+  CommandQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      FifoQueue: true
+      VisibilityTimeout: 180
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt DeadLetterQueue.Arn
+        maxReceiveCount: 3
+
+  DeadLetterAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: A command failed three times
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions:
+        - {Name: QueueName, Value: !GetAtt DeadLetterQueue.QueueName}
+      Statistic: Maximum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 0
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers.api.handler
+      Environment:
+        Variables:
+          COMMAND_QUEUE_URL: !Ref CommandQueue
+          CAPTAIN_KEY: !Ref CaptainKey
+      Policies:
+        - DynamoDBCrudPolicy: {TableName: !Ref Table}
+        - SQSSendMessagePolicy: {QueueName: !GetAtt CommandQueue.QueueName}
+      Events:
+        Routes:
+          Type: HttpApi
+          Properties: {ApiId: !Ref HttpApi, Path: "/{proxy+}", Method: ANY}
+
+  CoordinatorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers.coordinator.handler
+      Environment:
+        Variables:
+          STATE_MACHINE_ARN: !Ref TurnStateMachine
+          REPLY_TIMEOUT_SECONDS: !Ref ReplyTimeoutSeconds
+      Policies:
+        - DynamoDBCrudPolicy: {TableName: !Ref Table}
+        - Statement:
+            - Effect: Allow
+              Action: states:StartExecution
+              Resource: !Ref TurnStateMachine
+            - Effect: Allow
+              Action: states:StopExecution
+              Resource: !Sub "arn:${AWS::Partition}:states:${AWS::Region}:${AWS::AccountId}:execution:${TurnStateMachine.Name}:*"
+            - Effect: Allow
+              Action: states:SendTaskSuccess
+              Resource: "*"
+      Events:
+        Commands:
+          Type: SQS
+          Properties: {Queue: !GetAtt CommandQueue.Arn, BatchSize: 1}
+        FrostCheck:
+          Type: ScheduleV2
+          Properties:
+            ScheduleExpression: cron(0 16 * * ? *)
+            ScheduleExpressionTimezone: Asia/Kolkata
+
+  TurnTaskFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers.turn_task.handler
+      Environment:
+        Variables:
+          COMMAND_QUEUE_URL: !Ref CommandQueue
+      Policies:
+        - DynamoDBCrudPolicy: {TableName: !Ref Table}
+        - SQSSendMessagePolicy: {QueueName: !GetAtt CommandQueue.QueueName}
+        - Statement:
+            - Effect: Allow
+              Action: states:SendTaskSuccess
+              Resource: "*"
+
+  TurnStateMachine:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      DefinitionSubstitutions:
+        TurnTaskArn: !GetAtt TurnTaskFunction.Arn
+      Policies:
+        - LambdaInvokePolicy: {FunctionName: !Ref TurnTaskFunction}
+      Definition:
+        Comment: One wake-up call for one water turn
+        StartAt: WaitUntilCallTime
+        States:
+          WaitUntilCallTime:
+            Type: Wait
+            SecondsPath: $.waitSeconds
+            Next: CallFarmer
+          CallFarmer:
+            Type: Task
+            Resource: arn:aws:states:::lambda:invoke.waitForTaskToken
+            Parameters:
+              FunctionName: ${TurnTaskArn}
+              Payload:
+                action: call
+                who: farmer
+                taskToken.$: $$.Task.Token
+                turn.$: $
+            TimeoutSecondsPath: $.replyTimeoutSeconds
+            ResultPath: $.reply
+            Catch:
+              - ErrorEquals: [States.Timeout]
+                ResultPath: $.error
+                Next: CallBuddy
+            End: true
+          CallBuddy:
+            Type: Task
+            Resource: arn:aws:states:::lambda:invoke.waitForTaskToken
+            Parameters:
+              FunctionName: ${TurnTaskArn}
+              Payload:
+                action: call
+                who: buddy
+                taskToken.$: $$.Task.Token
+                turn.$: $
+            TimeoutSecondsPath: $.replyTimeoutSeconds
+            ResultPath: $.reply
+            Catch:
+              - ErrorEquals: [States.Timeout]
+                ResultPath: $.error
+                Next: PassTurnOn
+            End: true
+          PassTurnOn:
+            Type: Task
+            Resource: arn:aws:states:::lambda:invoke
+            Parameters:
+              FunctionName: ${TurnTaskArn}
+              Payload:
+                action: no_reply
+                turn.$: $
+                executionName.$: $$.Execution.Name
+            End: true
+
+  OutboxFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers.outbox.handler
+      Environment:
+        Variables:
+          SENDER_FUNCTION: !Ref SenderFunctionName
+      Policies:
+        - !If
+          - HasSender
+          - LambdaInvokePolicy: {FunctionName: !Ref SenderFunctionName}
+          - !Ref AWS::NoValue
+      Events:
+        Messages:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt Table.StreamArn
+            StartingPosition: LATEST
+            BatchSize: 5
+            MaximumRetryAttempts: 3
+            FilterCriteria:
+              Filters:
+                - Pattern: '{"eventName":["INSERT"],"dynamodb":{"Keys":{"SK":{"S":[{"prefix":"OUTBOX#"}]}}}}'
+
+Outputs:
+  ApiUrl:
+    Description: Give this to the web app and the bot
+    Value: !Sub "https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com"
+  TableName:
+    Value: !Ref Table
+  CommandQueueUrl:
+    Value: !Ref CommandQueue
+  StateMachineArn:
+    Value: !Ref TurnStateMachine

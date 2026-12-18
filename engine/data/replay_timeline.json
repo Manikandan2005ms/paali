@@ -1,0 +1,109 @@
+{
+ "groupId": "demo",
+ "date": "2023-01-13",
+ "label": "Replay of the night of 13-14 Jan 2023, Churu. Farm layout, thermometer reading, replies and morning answers are simulated.",
+ "steps": [
+  {
+   "label": "Ramesh sends a thermometer reading",
+   "type": "fact",
+   "at": "17:00",
+   "fieldId": "f01",
+   "kind": "reading",
+   "value": 11.5,
+   "source": "voice",
+   "quote": "Abhi thermometer mein sade gyarah dikha raha hai"
+  },
+  {
+   "label": "Captain approves the plan",
+   "type": "approve",
+   "at": "19:00",
+   "version": "head"
+  },
+  {
+   "label": "First farmer says yes",
+   "type": "turn_accept",
+   "at": "22:50",
+   "fieldId": "@next"
+  },
+  {
+   "label": "Water starts",
+   "type": "turn_start",
+   "at": "23:00",
+   "fieldId": "@active"
+  },
+  {
+   "label": "First field done",
+   "type": "turn_finish",
+   "at": "00:46",
+   "fieldId": "@active"
+  },
+  {
+   "label": "Second farmer says yes",
+   "type": "turn_accept",
+   "at": "00:47",
+   "fieldId": "@next"
+  },
+  {
+   "label": "Second field starts",
+   "type": "turn_start",
+   "at": "00:48",
+   "fieldId": "@active"
+  },
+  {
+   "label": "Power trips for 70 minutes",
+   "type": "power_cut",
+   "at": "02:00",
+   "minutes": 70
+  },
+  {
+   "label": "Captain approves the new plan",
+   "type": "approve",
+   "at": "02:05",
+   "version": "head"
+  },
+  {
+   "label": "Next farmer says yes",
+   "type": "turn_accept",
+   "at": "02:06",
+   "fieldId": "@next"
+  },
+  {
+   "label": "Power is back, water starts",
+   "type": "turn_start",
+   "at": "03:10",
+   "fieldId": "@active"
+  },
+  {
+   "label": "Field done",
+   "type": "turn_finish",
+   "at": "04:45",
+   "fieldId": "@active"
+  },
+  {
+   "label": "Morning receipt and frost questions",
+   "type": "close_night",
+   "at": "07:00"
+  },
+  {
+   "label": "Field 11: there was frost",
+   "type": "frost_report",
+   "at": "07:05",
+   "fieldId": "f11",
+   "frost": true
+  },
+  {
+   "label": "Field 5: there was frost",
+   "type": "frost_report",
+   "at": "07:06",
+   "fieldId": "f05",
+   "frost": true
+  },
+  {
+   "label": "Field 2: no frost",
+   "type": "frost_report",
+   "at": "07:07",
+   "fieldId": "f02",
+   "frost": false
+  }
+ ]
+}

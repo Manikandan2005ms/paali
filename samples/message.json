@@ -1,0 +1,19 @@
+{
+ "buttons": [
+  {
+   "action": "accept",
+   "label": "Haan",
+   "turnId": "demo~2023-01-13~f01"
+  },
+  {
+   "action": "decline",
+   "label": "Nahin",
+   "turnId": "demo~2023-01-13~f01"
+  }
+ ],
+ "chatId": null,
+ "date": "2023-01-13",
+ "farmerId": "k01",
+ "groupId": "demo",
+ "text": "Ramesh ji, aapki paani ki baari 23:00 baje hai, 106 minute. Aayenge?"
+}

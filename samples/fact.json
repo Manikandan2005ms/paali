@@ -1,0 +1,10 @@
+{
+ "type": "fact",
+ "at": "17:00",
+ "fieldId": "f01",
+ "kind": "reading",
+ "value": 11.5,
+ "source": "voice",
+ "quote": "Abhi thermometer mein sade gyarah dikha raha hai",
+ "farmerId": "k01"
+}

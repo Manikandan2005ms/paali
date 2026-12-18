@@ -1,0 +1,420 @@
+{
+ "groupId": "demo",
+ "date": "2023-01-13",
+ "runId": "show",
+ "mode": "replay",
+ "now": "02:00",
+ "version": 7,
+ "approvedVersion": 6,
+ "needsCaptain": true,
+ "correctionC": 4.2,
+ "forecastMinC": 4.7,
+ "forecast": [
+  {
+   "tempC": 20.3,
+   "time": "16:00"
+  },
+  {
+   "tempC": 18.5,
+   "time": "17:00"
+  },
+  {
+   "tempC": 17.3,
+   "time": "18:00"
+  },
+  {
+   "tempC": 15.9,
+   "time": "19:00"
+  },
+  {
+   "tempC": 14.7,
+   "time": "20:00"
+  },
+  {
+   "tempC": 13.5,
+   "time": "21:00"
+  },
+  {
+   "tempC": 12.5,
+   "time": "22:00"
+  },
+  {
+   "tempC": 11.5,
+   "time": "23:00"
+  },
+  {
+   "tempC": 10.4,
+   "time": "00:00"
+  },
+  {
+   "tempC": 9.4,
+   "time": "01:00"
+  },
+  {
+   "tempC": 8.6,
+   "time": "02:00"
+  },
+  {
+   "tempC": 7.9,
+   "time": "03:00"
+  },
+  {
+   "tempC": 7.1,
+   "time": "04:00"
+  },
+  {
+   "tempC": 6.1,
+   "time": "05:00"
+  },
+  {
+   "tempC": 5.6,
+   "time": "06:00"
+  },
+  {
+   "tempC": 4.7,
+   "time": "07:00"
+  },
+  {
+   "tempC": 5.8,
+   "time": "08:00"
+  }
+ ],
+ "group": {
+  "name": "Churu demo tubewell",
+  "pumpFlowLps": 8,
+  "waterDepthMm": 25,
+  "powerWindows": [
+   [
+    "23:00",
+    "05:00"
+   ]
+  ]
+ },
+ "headline": {
+  "atRisk": 4,
+  "beyondSaving": 1,
+  "canSleep": 10,
+  "noTime": 2,
+  "onShift": 2
+ },
+ "fields": [
+  {
+   "fieldId": "f01",
+   "freezeAt": "06:10",
+   "minLeafC": -1.3,
+   "minutesNeeded": 0,
+   "reason": "Watered tonight",
+   "status": "DONE",
+   "valueRupees": 22500,
+   "farmerId": "k01",
+   "farmerName": "Ramesh",
+   "areaAcres": 0.5,
+   "crop": "potato",
+   "stage": "flowering",
+   "x": 50,
+   "y": 20,
+   "offsetMean": 1.8,
+   "offsetSd": 1.2
+  },
+  {
+   "fieldId": "f02",
+   "freezeAt": null,
+   "minLeafC": -0.1,
+   "minutesNeeded": 169,
+   "reason": "Skipped: safe tonight (leaf about -0.1 C, damage at -1.5 C)",
+   "status": "SAFE",
+   "valueRupees": 12960,
+   "farmerId": "k02",
+   "farmerName": "Sunita",
+   "areaAcres": 0.8,
+   "crop": "mustard",
+   "stage": "pod",
+   "x": 71,
+   "y": 14,
+   "offsetMean": 0.64,
+   "offsetSd": 1.16
+  },
+  {
+   "fieldId": "f03",
+   "freezeAt": null,
+   "minLeafC": 0.1,
+   "minutesNeeded": 127,
+   "reason": "Skipped: safe tonight (leaf about 0.1 C, damage at -1.5 C)",
+   "status": "SAFE",
+   "valueRupees": 10800,
+   "farmerId": "k03",
+   "farmerName": "Mahaveer",
+   "areaAcres": 0.6,
+   "crop": "mustard",
+   "stage": "flowering",
+   "x": 76,
+   "y": 35,
+   "offsetMean": 0.45,
+   "offsetSd": 1.14
+  },
+  {
+   "fieldId": "f04",
+   "freezeAt": null,
+   "minLeafC": -0.2,
+   "minutesNeeded": 211,
+   "reason": "Skipped: safe tonight (leaf about -0.2 C, damage at -1.5 C)",
+   "status": "SAFE",
+   "valueRupees": 16200,
+   "farmerId": "k04",
+   "farmerName": "Kamla",
+   "areaAcres": 1.0,
+   "crop": "mustard",
+   "stage": "pod",
+   "x": 92,
+   "y": 50,
+   "offsetMean": 0.73,
+   "offsetSd": 1.16
+  },
+  {
+   "fieldId": "f05",
+   "freezeAt": "06:25",
+   "minLeafC": -2.1,
+   "minutesNeeded": 55,
+   "reason": "Not enough powered pump time before it freezes (needs 55 min)",
+   "status": "SAVABLE",
+   "valueRupees": 10800,
+   "farmerId": "k05",
+   "farmerName": "Bhanwar",
+   "areaAcres": 0.6,
+   "crop": "mustard",
+   "stage": "flowering",
+   "x": 76,
+   "y": 65,
+   "offsetMean": 2.6,
+   "offsetSd": 1.2
+  },
+  {
+   "fieldId": "f06",
+   "freezeAt": null,
+   "minLeafC": -0.3,
+   "minutesNeeded": 148,
+   "reason": "Skipped: safe tonight (leaf about -0.3 C, damage at -1.5 C)",
+   "status": "SAFE",
+   "valueRupees": 6300,
+   "farmerId": "k06",
+   "farmerName": "Santosh",
+   "areaAcres": 0.7,
+   "crop": "mustard",
+   "stage": "vegetative",
+   "x": 71,
+   "y": 86,
+   "offsetMean": 0.82,
+   "offsetSd": 1.17
+  },
+  {
+   "fieldId": "f07",
+   "freezeAt": "06:30",
+   "minLeafC": -1.0,
+   "minutesNeeded": 106,
+   "reason": "Not enough powered pump time before it freezes (needs 106 min)",
+   "status": "SAVABLE",
+   "valueRupees": 7500,
+   "farmerId": "k07",
+   "farmerName": "Gopal",
+   "areaAcres": 0.5,
+   "crop": "gram",
+   "stage": "flowering",
+   "x": 50,
+   "y": 80,
+   "offsetMean": 1.5,
+   "offsetSd": 1.19
+  },
+  {
+   "fieldId": "f08",
+   "freezeAt": null,
+   "minLeafC": -0.0,
+   "minutesNeeded": 190,
+   "reason": "Skipped: safe tonight (leaf about -0.0 C, damage at -1.5 C)",
+   "status": "SAFE",
+   "valueRupees": 14580,
+   "farmerId": "k08",
+   "farmerName": "Pushpa",
+   "areaAcres": 0.9,
+   "crop": "mustard",
+   "stage": "pod",
+   "x": 29,
+   "y": 86,
+   "offsetMean": 0.54,
+   "offsetSd": 1.15
+  },
+  {
+   "fieldId": "f09",
+   "freezeAt": "06:25",
+   "minLeafC": -1.1,
+   "minutesNeeded": 95,
+   "reason": "On shift: leaf about -1.1 C, water must finish before the frost",
+   "status": "SAVABLE",
+   "valueRupees": 15750,
+   "farmerId": "k09",
+   "farmerName": "Harish",
+   "areaAcres": 0.45,
+   "crop": "cumin",
+   "stage": "flowering",
+   "x": 24,
+   "y": 65,
+   "offsetMean": 1.6,
+   "offsetSd": 1.19
+  },
+  {
+   "fieldId": "f10",
+   "freezeAt": null,
+   "minLeafC": 0.2,
+   "minutesNeeded": 159,
+   "reason": "Skipped: safe tonight (leaf about 0.2 C, damage at -1.5 C)",
+   "status": "SAFE",
+   "valueRupees": 13500,
+   "farmerId": "k10",
+   "farmerName": "Laxmi",
+   "areaAcres": 0.75,
+   "crop": "mustard",
+   "stage": "flowering",
+   "x": 8,
+   "y": 50,
+   "offsetMean": 0.36,
+   "offsetSd": 1.13
+  },
+  {
+   "fieldId": "f11",
+   "freezeAt": "04:05",
+   "minLeafC": -2.9,
+   "minutesNeeded": 148,
+   "reason": "Beyond saving: leaf about -2.9 C, water cannot make up the gap",
+   "status": "BEYOND",
+   "valueRupees": 31500,
+   "farmerId": "k11",
+   "farmerName": "Dinesh",
+   "areaAcres": 0.7,
+   "crop": "potato",
+   "stage": "flowering",
+   "x": 24,
+   "y": 35,
+   "offsetMean": 3.4,
+   "offsetSd": 1.2
+  },
+  {
+   "fieldId": "f12",
+   "freezeAt": null,
+   "minLeafC": -0.1,
+   "minutesNeeded": 116,
+   "reason": "Skipped: safe tonight (leaf about -0.1 C, damage at -1.5 C)",
+   "status": "SAFE",
+   "valueRupees": 8910,
+   "farmerId": "k12",
+   "farmerName": "Meera",
+   "areaAcres": 0.55,
+   "crop": "mustard",
+   "stage": "pod",
+   "x": 29,
+   "y": 14,
+   "offsetMean": 0.64,
+   "offsetSd": 1.16
+  }
+ ],
+ "turns": [
+  {
+   "end": "04:45",
+   "farmerId": "k09",
+   "fieldId": "f09",
+   "minutes": 95,
+   "start": "03:10",
+   "turnId": "demo~2023-01-13~f09",
+   "state": "CALLED"
+  }
+ ],
+ "allTurns": [
+  {
+   "fieldId": "f01",
+   "state": "DONE"
+  },
+  {
+   "fieldId": "f05",
+   "state": "INTERRUPTED"
+  },
+  {
+   "fieldId": "f09",
+   "state": "CALLED"
+  }
+ ],
+ "dropped": [
+  "f05",
+  "f07"
+ ],
+ "outages": [
+  {
+   "from": "02:00",
+   "to": "03:10"
+  }
+ ],
+ "pump": {
+  "holder": null,
+  "fence": 2
+ },
+ "frostReports": [],
+ "events": [
+  {
+   "type": "fact",
+   "at": "17:00",
+   "detail": {
+    "fieldId": "f01",
+    "kind": "reading",
+    "quote": "Abhi thermometer mein sade gyarah dikha raha hai",
+    "source": "voice",
+    "value": 11.5
+   }
+  },
+  {
+   "type": "approve",
+   "at": "19:00",
+   "detail": {
+    "version": "head"
+   }
+  },
+  {
+   "type": "turn_accept",
+   "at": "22:50",
+   "detail": {
+    "fieldId": "@next"
+   }
+  },
+  {
+   "type": "turn_start",
+   "at": "23:00",
+   "detail": {
+    "fieldId": "@active"
+   }
+  },
+  {
+   "type": "turn_finish",
+   "at": "00:46",
+   "detail": {
+    "fieldId": "@active"
+   }
+  },
+  {
+   "type": "turn_accept",
+   "at": "00:47",
+   "detail": {
+    "fieldId": "@next"
+   }
+  },
+  {
+   "type": "turn_start",
+   "at": "00:48",
+   "detail": {
+    "fieldId": "@active"
+   }
+  },
+  {
+   "type": "power_cut",
+   "at": "02:00",
+   "detail": {
+    "minutes": 70
+   }
+  }
+ ]
+}

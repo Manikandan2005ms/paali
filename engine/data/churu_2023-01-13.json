@@ -1,0 +1,78 @@
+{
+ "place": "Churu, Rajasthan",
+ "latitude": 28.3,
+ "longitude": 74.97,
+ "eveningDate": "2023-01-13",
+ "source": "Open-Meteo Historical Forecast API, default model (best_match), fetched 2026-12-18. Data licence CC BY 4.0, https://open-meteo.com/",
+ "note": "Minimum +4.7 C. The local station was reported at -0.7 C on 14 Jan 2023. The ICON model alone gives +7.7 C.",
+ "hourly": [
+  {
+   "time": "16:00",
+   "tempC": 20.3
+  },
+  {
+   "time": "17:00",
+   "tempC": 18.5
+  },
+  {
+   "time": "18:00",
+   "tempC": 17.3
+  },
+  {
+   "time": "19:00",
+   "tempC": 15.9
+  },
+  {
+   "time": "20:00",
+   "tempC": 14.7
+  },
+  {
+   "time": "21:00",
+   "tempC": 13.5
+  },
+  {
+   "time": "22:00",
+   "tempC": 12.5
+  },
+  {
+   "time": "23:00",
+   "tempC": 11.5
+  },
+  {
+   "time": "00:00",
+   "tempC": 10.4
+  },
+  {
+   "time": "01:00",
+   "tempC": 9.4
+  },
+  {
+   "time": "02:00",
+   "tempC": 8.6
+  },
+  {
+   "time": "03:00",
+   "tempC": 7.9
+  },
+  {
+   "time": "04:00",
+   "tempC": 7.1
+  },
+  {
+   "time": "05:00",
+   "tempC": 6.1
+  },
+  {
+   "time": "06:00",
+   "tempC": 5.6
+  },
+  {
+   "time": "07:00",
+   "tempC": 4.7
+  },
+  {
+   "time": "08:00",
+   "tempC": 5.8
+  }
+ ]
+}

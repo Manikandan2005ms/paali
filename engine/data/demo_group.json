@@ -1,0 +1,224 @@
+{
+ "note": "Simulated farm for the demo. Names, fields and offsets are invented.",
+ "group": {
+  "groupId": "demo",
+  "name": "Churu demo tubewell",
+  "pumpFlowLps": 8,
+  "waterDepthMm": 25,
+  "powerWindows": [
+   [
+    "23:00",
+    "05:00"
+   ]
+  ],
+  "captainFarmerId": "k01"
+ },
+ "farmers": [
+  {
+   "farmerId": "k01",
+   "name": "Ramesh",
+   "language": "hi",
+   "hasThermometer": true,
+   "buddyFarmerId": "k02"
+  },
+  {
+   "farmerId": "k02",
+   "name": "Sunita",
+   "language": "hi",
+   "hasThermometer": false,
+   "buddyFarmerId": "k03"
+  },
+  {
+   "farmerId": "k03",
+   "name": "Mahaveer",
+   "language": "hi",
+   "hasThermometer": false,
+   "buddyFarmerId": "k04"
+  },
+  {
+   "farmerId": "k04",
+   "name": "Kamla",
+   "language": "hi",
+   "hasThermometer": false,
+   "buddyFarmerId": "k05"
+  },
+  {
+   "farmerId": "k05",
+   "name": "Bhanwar",
+   "language": "hi",
+   "hasThermometer": true,
+   "buddyFarmerId": "k06"
+  },
+  {
+   "farmerId": "k06",
+   "name": "Santosh",
+   "language": "hi",
+   "hasThermometer": false,
+   "buddyFarmerId": "k07"
+  },
+  {
+   "farmerId": "k07",
+   "name": "Gopal",
+   "language": "hi",
+   "hasThermometer": false,
+   "buddyFarmerId": "k08"
+  },
+  {
+   "farmerId": "k08",
+   "name": "Pushpa",
+   "language": "hi",
+   "hasThermometer": false,
+   "buddyFarmerId": "k09"
+  },
+  {
+   "farmerId": "k09",
+   "name": "Harish",
+   "language": "hi",
+   "hasThermometer": false,
+   "buddyFarmerId": "k10"
+  },
+  {
+   "farmerId": "k10",
+   "name": "Laxmi",
+   "language": "hi",
+   "hasThermometer": false,
+   "buddyFarmerId": "k11"
+  },
+  {
+   "farmerId": "k11",
+   "name": "Dinesh",
+   "language": "hi",
+   "hasThermometer": false,
+   "buddyFarmerId": "k12"
+  },
+  {
+   "farmerId": "k12",
+   "name": "Meera",
+   "language": "hi",
+   "hasThermometer": false,
+   "buddyFarmerId": "k01"
+  }
+ ],
+ "fields": [
+  {
+   "fieldId": "f01",
+   "farmerId": "k01",
+   "areaAcres": 0.5,
+   "crop": "potato",
+   "stage": "flowering",
+   "x": 50,
+   "y": 20,
+   "offsetPriorC": 1.8
+  },
+  {
+   "fieldId": "f02",
+   "farmerId": "k02",
+   "areaAcres": 0.8,
+   "crop": "mustard",
+   "stage": "pod",
+   "x": 71,
+   "y": 14,
+   "offsetPriorC": 0.6
+  },
+  {
+   "fieldId": "f03",
+   "farmerId": "k03",
+   "areaAcres": 0.6,
+   "crop": "mustard",
+   "stage": "flowering",
+   "x": 76,
+   "y": 35,
+   "offsetPriorC": 0.4
+  },
+  {
+   "fieldId": "f04",
+   "farmerId": "k04",
+   "areaAcres": 1.0,
+   "crop": "mustard",
+   "stage": "pod",
+   "x": 92,
+   "y": 50,
+   "offsetPriorC": 0.7
+  },
+  {
+   "fieldId": "f05",
+   "farmerId": "k05",
+   "areaAcres": 0.6,
+   "crop": "mustard",
+   "stage": "flowering",
+   "x": 76,
+   "y": 65,
+   "offsetPriorC": 2.6
+  },
+  {
+   "fieldId": "f06",
+   "farmerId": "k06",
+   "areaAcres": 0.7,
+   "crop": "mustard",
+   "stage": "vegetative",
+   "x": 71,
+   "y": 86,
+   "offsetPriorC": 0.8
+  },
+  {
+   "fieldId": "f07",
+   "farmerId": "k07",
+   "areaAcres": 0.5,
+   "crop": "gram",
+   "stage": "flowering",
+   "x": 50,
+   "y": 80,
+   "offsetPriorC": 1.5
+  },
+  {
+   "fieldId": "f08",
+   "farmerId": "k08",
+   "areaAcres": 0.9,
+   "crop": "mustard",
+   "stage": "pod",
+   "x": 29,
+   "y": 86,
+   "offsetPriorC": 0.5
+  },
+  {
+   "fieldId": "f09",
+   "farmerId": "k09",
+   "areaAcres": 0.45,
+   "crop": "cumin",
+   "stage": "flowering",
+   "x": 24,
+   "y": 65,
+   "offsetPriorC": 1.6
+  },
+  {
+   "fieldId": "f10",
+   "farmerId": "k10",
+   "areaAcres": 0.75,
+   "crop": "mustard",
+   "stage": "flowering",
+   "x": 8,
+   "y": 50,
+   "offsetPriorC": 0.3
+  },
+  {
+   "fieldId": "f11",
+   "farmerId": "k11",
+   "areaAcres": 0.7,
+   "crop": "potato",
+   "stage": "flowering",
+   "x": 24,
+   "y": 35,
+   "offsetPriorC": 3.4
+  },
+  {
+   "fieldId": "f12",
+   "farmerId": "k12",
+   "areaAcres": 0.55,
+   "crop": "mustard",
+   "stage": "pod",
+   "x": 29,
+   "y": 14,
+   "offsetPriorC": 0.6
+  }
+ ]
+}
