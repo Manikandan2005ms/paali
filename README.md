@@ -3,7 +3,25 @@
 On-call for frost. Works out which fields can still be saved, shares one tubewell between them, and wakes only the farmer whose turn it is.
 
 Built during WeMakeDevs × AWS Winter Hacks, 17–20 December 2026.
-_Abdul: replace this top section with the writeup (problem, build, where AWS fits, demo video link)._
+
+## The problem
+
+Watering a field before it freezes can save the crop. But when a group of farmers shares one tubewell, only one field can be watered at a time, and each field freezes at a different hour. A fixed rota ignores that, and waking everyone costs the whole group a night's sleep.
+
+## What it does
+
+- **Plans the night.** At 4 PM it fetches the forecast, sorts each field into safe, savable or beyond saving, and orders the pump's turns to save the most crop value. The group's captain approves the plan.
+- **Wakes one farmer at a time.** The farmer whose turn is next gets a wake-up message. With no reply it goes to a buddy, then the turn passes on.
+- **Replans when things change.** Thermometer readings, declined turns and power cuts all rebuild the plan.
+- **Learns cold spots.** Each morning's yes/no frost answers improve the estimate of how much colder a field runs than the forecast.
+
+In 500 simulated nights, Paali saved ₹15,322 of crop a night against ₹8,470 for a fixed rota, and woke 1.2 farmers a night against 2.3. The rota did better on 74 of those nights. Read the [limits](#limits-stated-plainly) before quoting these numbers. `python engine/scripts/compare.py` reproduces them.
+
+## Where AWS fits
+
+One HTTP API and four Lambda functions. SQS FIFO keeps each pump's events in order, Step Functions runs each wake-up, DynamoDB stores the plans, and its stream passes messages to the sender. EventBridge Scheduler starts the 4 PM check. All of it is in one SAM template, [`infra/template.yaml`](infra/template.yaml).
+
+This repository holds the planning engine and the AWS setup. [`contracts.md`](contracts.md) describes the API for the web app and the bot.
 
 ## How it works
 
@@ -67,4 +85,4 @@ Deploy (from the repo root): `sam deploy --guided --template-file infra/template
 ## Credits
 
 Weather data by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
-AI tools used: Claude Code (Anthropic). _Add any others the team uses._
+AI tools used: Claude Code (Anthropic).
